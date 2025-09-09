@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrar Proyecto | Agencia Cristal</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./source/styles.css">
+</head>
+<body>
+  <main class="split">
+    <!-- LADO IZQUIERDO -->
+    <section class="left">
+      <div class="overlay"></div>
+      <div class="particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="left-content">
+        <div class="brand">
+          <img src="./source/img/logofinal_otro.png" alt="Agencia Cristal - Fábrica de software">
+        </div>
+
+        <h1>Cuéntanos sobre tu proyecto</h1>
+        <p class="subtitle">Transformamos tu idea en software innovador y de alto impacto</p>
+        <p class="helper">
+          Una vez enviado, nuestro líder de proyectos recibirá una notificación con tu propuesta
+          para evaluarla y darte una respuesta ágil
+        </p>
+      </div>
+    </section>
+
+    <!-- LADO DERECHO -->
+    <section class="right">
+      <div class="form-wrap">
+        <h2>Registrar Proyecto</h2>
+
+        <form id="projectForm" novalidate>
+          <!-- Nombre del proyecto -->
+          <div class="field">
+            <input type="text" id="nombreProyecto" name="nombreProyecto" placeholder=" " required>
+            <label for="nombreProyecto">
+              <span class="icon">📍</span> Nombre del proyecto
+            </label>
+          </div>
+
+          <!-- Plazo -->
+          <div class="field">
+            <input type="text" id="plazo" name="plazo" placeholder=" ">
+            <label for="plazo">
+              <span class="icon">📅</span> Plazo estimado (Ej: 3 meses)
+            </label>
+          </div>
+
+          <!-- Descripción -->
+          <div class="field">
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder=" "></textarea>
+            <label for="descripcion">
+              <span class="icon">📝</span> Descripción del proyecto
+            </label>
+          </div>
+
+          <!-- Presupuesto -->
+          <div class="field">
+            <input type="number" id="presupuesto" name="presupuesto" placeholder=" ">
+            <label for="presupuesto">
+              <span class="icon">💲</span> Presupuesto estimado ($)
+            </label>
+          </div>
+
+          <!-- Categorías -->
+          <div class="category-field">
+            <span class="label-inline">
+              <span class="icon">🧩</span> Categoría del proyecto
+            </span>
+            <div class="checks">
+              <label class="check">
+                <input type="checkbox" name="categoria" value="web">
+                <span class="chk-ui"></span>
+                <span class="check-text">🌐 Web</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="categoria" value="moviles">
+                <span class="chk-ui"></span>
+                <span class="check-text">📱 Móviles</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="categoria" value="ia">
+                <span class="chk-ui"></span>
+                <span class="check-text">🤖 IA</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="categoria" value="escritorio">
+                <span class="chk-ui"></span>
+                <span class="check-text">🖥️ Escritorio</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Nombre -->
+          <div class="field">
+            <input type="text" id="nombre" name="nombre" placeholder=" ">
+            <label for="nombre">
+              <span class="icon">👤</span> Su nombre
+            </label>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="field">
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder=" ">
+            <label for="whatsapp">
+              <span class="icon">🟢</span> Su Whatsapp
+            </label>
+          </div>
+
+          <!-- Correo -->
+          <div class="field">
+            <input type="email" id="correo" name="correo" placeholder=" ">
+            <label for="correo">
+              <span class="icon">✉️</span> Su Correo
+            </label>
+          </div>
+
+          <!-- reCAPTCHA -->
+          <div class="field">
+            <div class="g-recaptcha" data-sitekey="6LcptLcrAAAAADKvMVgDMV7QQhIs_UKtMFdc_Ggh"></div>
+          </div>
+
+          <!-- Botón -->
+          <button type="submit" class="btn-primary">
+            ✈️ Enviar Proyecto
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script oficial de reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+  <!-- Tu script -->
+  <script src="./source/script.js"></script>
+</body>
+</html>

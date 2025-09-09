@@ -1,0 +1,995 @@
+/* Reset y configuración base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Layout principal - Split Screen */
+.split {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LADO IZQUIERDO - CON PARTÍCULAS CONECTADAS Y LOGO FLOTANTE */
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(164, 69, 178, 0.9) 0%, rgba(211, 47, 47, 0.8) 100%),
+              url('./img/dos-mujeres-hermosas-acostadas-cama-computadora-portatil_93675-177371.avif') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: white;
+  min-height: 100vh;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Partículas conectadas animadas - MÁS PARTÍCULAS */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+.particles span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+/* Posiciones y animaciones de partículas - 20 PARTÍCULAS */
+.particles span:nth-child(1) { 
+  top: 10%; left: 15%; 
+  animation: moveParticle1 8s ease-in-out infinite;
+}
+.particles span:nth-child(2) { 
+  top: 20%; left: 80%; 
+  animation: moveParticle2 10s ease-in-out infinite;
+}
+.particles span:nth-child(3) { 
+  top: 35%; left: 65%; 
+  animation: moveParticle3 12s ease-in-out infinite;
+}
+.particles span:nth-child(4) { 
+  top: 55%; left: 20%; 
+  animation: moveParticle4 9s ease-in-out infinite;
+}
+.particles span:nth-child(5) { 
+  top: 75%; left: 75%; 
+  animation: moveParticle5 11s ease-in-out infinite;
+}
+.particles span:nth-child(6) { 
+  top: 30%; left: 30%; 
+  animation: moveParticle6 7s ease-in-out infinite;
+}
+.particles span:nth-child(7) { 
+  top: 65%; left: 55%; 
+  animation: moveParticle7 13s ease-in-out infinite;
+}
+.particles span:nth-child(8) { 
+  top: 45%; left: 40%; 
+  animation: moveParticle8 8.5s ease-in-out infinite;
+}
+.particles span:nth-child(9) { 
+  top: 15%; left: 50%; 
+  animation: moveParticle9 9.5s ease-in-out infinite;
+}
+.particles span:nth-child(10) { 
+  top: 80%; left: 25%; 
+  animation: moveParticle10 10.5s ease-in-out infinite;
+}
+.particles span:nth-child(11) { 
+  top: 25%; left: 45%; 
+  animation: moveParticle11 11.5s ease-in-out infinite;
+}
+.particles span:nth-child(12) { 
+  top: 60%; left: 85%; 
+  animation: moveParticle12 12.5s ease-in-out infinite;
+}
+/* NUEVAS PARTÍCULAS */
+.particles span:nth-child(13) { 
+  top: 5%; left: 35%; 
+  animation: moveParticle13 14s ease-in-out infinite;
+}
+.particles span:nth-child(14) { 
+  top: 40%; left: 10%; 
+  animation: moveParticle14 8s ease-in-out infinite;
+}
+.particles span:nth-child(15) { 
+  top: 85%; left: 60%; 
+  animation: moveParticle15 9s ease-in-out infinite;
+}
+.particles span:nth-child(16) { 
+  top: 50%; left: 70%; 
+  animation: moveParticle16 11s ease-in-out infinite;
+}
+.particles span:nth-child(17) { 
+  top: 70%; left: 35%; 
+  animation: moveParticle17 10s ease-in-out infinite;
+}
+.particles span:nth-child(18) { 
+  top: 22%; left: 60%; 
+  animation: moveParticle18 13s ease-in-out infinite;
+}
+.particles span:nth-child(19) { 
+  top: 90%; left: 45%; 
+  animation: moveParticle19 7.5s ease-in-out infinite;
+}
+.particles span:nth-child(20) { 
+  top: 38%; left: 88%; 
+  animation: moveParticle20 12s ease-in-out infinite;
+}
+
+/* Líneas conectoras entre partículas - MEJORADAS */
+.particles::before,
+.particles::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2), transparent);
+  height: 2px;
+  border-radius: 1px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.particles::before {
+  top: 12%;
+  left: 18%;
+  width: 280px;
+  transform: rotate(35deg);
+  animation: drawLine1 8s ease-in-out infinite;
+}
+
+.particles::after {
+  top: 58%;
+  left: 42%;
+  width: 200px;
+  transform: rotate(-25deg);
+  animation: drawLine2 10s ease-in-out infinite 2s;
+}
+
+/* Líneas adicionales usando pseudo-elementos en spans */
+.particles span:nth-child(1)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateY(-50%) rotate(45deg);
+  transform-origin: left center;
+  animation: drawLine3 6s ease-in-out infinite 1s;
+}
+
+.particles span:nth-child(3)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateY(-50%) rotate(-60deg);
+  transform-origin: left center;
+  animation: drawLine4 7s ease-in-out infinite 3s;
+}
+
+.particles span:nth-child(6)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateY(-50%) rotate(75deg);
+  transform-origin: left center;
+  animation: drawLine5 9s ease-in-out infinite 1.5s;
+}
+
+/* NUEVAS LÍNEAS PARA LAS PARTÍCULAS ADICIONALES */
+.particles span:nth-child(13)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateY(-50%) rotate(30deg);
+  transform-origin: left center;
+  animation: drawLine6 8s ease-in-out infinite 2s;
+}
+
+.particles span:nth-child(16)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateY(-50%) rotate(-45deg);
+  transform-origin: left center;
+  animation: drawLine7 10s ease-in-out infinite 1s;
+}
+
+.particles span:nth-child(18)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateY(-50%) rotate(60deg);
+  transform-origin: left center;
+  animation: drawLine8 9s ease-in-out infinite 3s;
+}
+
+/* Animaciones de movimiento de partículas */
+@keyframes moveParticle1 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(25px, -20px); }
+  50% { transform: translate(-15px, 30px); }
+  75% { transform: translate(20px, 15px); }
+}
+
+@keyframes moveParticle2 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-30px, 25px); }
+  66% { transform: translate(35px, -15px); }
+}
+
+@keyframes moveParticle3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-25px, -35px); }
+}
+
+@keyframes moveParticle4 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(30px, 20px); }
+  75% { transform: translate(-20px, -25px); }
+}
+
+@keyframes moveParticle5 {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(-35px, 30px); }
+  80% { transform: translate(25px, -20px); }
+}
+
+@keyframes moveParticle6 {
+  0%, 100% { transform: translate(0, 0); }
+  60% { transform: translate(40px, -30px); }
+}
+
+@keyframes moveParticle7 {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-25px, 35px); }
+  70% { transform: translate(30px, -25px); }
+}
+
+@keyframes moveParticle8 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 25px); }
+}
+
+@keyframes moveParticle9 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(20px, 30px); }
+  75% { transform: translate(-25px, -15px); }
+}
+
+@keyframes moveParticle10 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(35px, -25px); }
+  66% { transform: translate(-20px, 20px); }
+}
+
+@keyframes moveParticle11 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, -20px); }
+}
+
+@keyframes moveParticle12 {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(-25px, 25px); }
+  80% { transform: translate(30px, -30px); }
+}
+
+/* NUEVAS ANIMACIONES PARA LAS PARTÍCULAS ADICIONALES */
+@keyframes moveParticle13 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-20px, 25px); }
+  50% { transform: translate(30px, -15px); }
+  75% { transform: translate(-15px, 30px); }
+}
+
+@keyframes moveParticle14 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(25px, -30px); }
+  66% { transform: translate(-30px, 20px); }
+}
+
+@keyframes moveParticle15 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-35px, -25px); }
+}
+
+@keyframes moveParticle16 {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(20px, 30px); }
+  80% { transform: translate(-25px, -20px); }
+}
+
+@keyframes moveParticle17 {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-30px, 15px); }
+  70% { transform: translate(35px, -25px); }
+}
+
+@keyframes moveParticle18 {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(15px, -35px); }
+  75% { transform: translate(-20px, 25px); }
+}
+
+@keyframes moveParticle19 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, -20px); }
+}
+
+@keyframes moveParticle20 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-25px, 35px); }
+  66% { transform: translate(20px, -30px); }
+}
+
+/* Animaciones de líneas mejoradas */
+@keyframes drawLine1 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.8; width: 280px; }
+}
+
+@keyframes drawLine2 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.7; width: 200px; }
+}
+
+@keyframes drawLine3 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.6; width: 150px; }
+}
+
+@keyframes drawLine4 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.5; width: 120px; }
+}
+
+@keyframes drawLine5 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.6; width: 180px; }
+}
+
+@keyframes drawLine6 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.5; width: 140px; }
+}
+
+@keyframes drawLine7 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.6; width: 160px; }
+}
+
+@keyframes drawLine8 {
+  0%, 100% { opacity: 0; width: 0; }
+  50% { opacity: 0.4; width: 130px; }
+}
+
+/* CONTENIDO IZQUIERDO */
+.left-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+/* Brand / Logo mejorado */
+.brand {
+  margin-bottom: 3rem;
+  z-index: 2;
+  position: relative;
+  display: inline-block;
+  animation: floatLogo 3s ease-in-out infinite; /* Mantén la animación flotante si la quieres */
+}
+
+.brand::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  height: 120px;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.25) 60%, transparent 100%);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(2px);
+}
+
+.brand img {
+  height: 60px;
+  width: auto;
+  max-width: 280px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.brand img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Asegurar que el logo se vea bien en diferentes resoluciones */
+@media (max-width: 768px) {
+  .brand img {
+    height: 50px;
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand img {
+    height: 45px;
+    max-width: 200px;
+  }
+}
+
+.left h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+  opacity: 0.95;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.helper {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 16px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* LADO DERECHO - FORMULARIO */
+.right {
+  flex: 1;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  min-height: 100vh;
+  position: relative;
+}
+
+.form-wrap {
+  background: white;
+  padding: 2rem 1.8rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.form-wrap h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #e91e63;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Campos del formulario - CON ANIMACIÓN FLOTANTE */
+.field {
+  margin-bottom: 1.8rem;
+  position: relative;
+}
+
+.field label {
+  position: absolute;
+  top: 0.8rem;
+  left: 0;
+  font-weight: 600;
+  color: #a0aec0;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  transform-origin: left top;
+}
+
+.field .icon {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 1.2rem 0 0.8rem 0;
+  border: none;
+  border-bottom: 2px solid #e2e8f0;
+  border-radius: 0;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+}
+
+/* Animación del label cuando el campo está en focus o tiene contenido */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-1.5rem) scale(0.85);
+  color: #e91e63;
+  font-weight: 700;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: #e91e63;
+  box-shadow: 0 2px 0 0 rgba(233, 30, 99, 0.2);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: transparent;
+  font-size: 0.9rem;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Línea animada en focus */
+.field::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #e91e63, #9c27b0);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+.field input:focus ~ ::after,
+.field textarea:focus ~ ::after {
+  width: 100%;
+}
+
+/* Campo de categorías - SEPARADO PARA EVITAR CONFLICTOS */
+.category-field {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Label inline para categorías */
+.label-inline {
+  display: block;
+  font-weight: 600;
+  color: #e91e63;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  padding-left: 0;
+}
+
+/* Checkboxes personalizados - COMPLETAMENTE CORREGIDO */
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  min-height: 55px;
+  width: 100%;
+}
+
+.check:hover {
+  border-color: #e91e63;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+}
+
+.check input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chk-ui {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e0;
+  border-radius: 6px;
+  margin-right: 0.75rem;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  background: #fff;
+  display: inline-block;
+}
+
+.check input[type="checkbox"]:checked + .chk-ui {
+  background: #e91e63;
+  border-color: #e91e63;
+  transform: scale(1.1);
+}
+
+.check input[type="checkbox"]:checked + .chk-ui::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.check-text {
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #4a5568;
+  flex: 1;
+}
+
+.check input[type="checkbox"]:checked ~ .check-text {
+  color: #e91e63;
+  font-weight: 600;
+}
+
+/* Asegurar que el campo de categorías tenga el espaciado correcto */
+.field:has(.label-inline) {
+  margin-bottom: 2rem;
+}
+
+.field .checks {
+  margin-top: 0.5rem;
+}
+
+/* Botón principal */
+.btn-primary {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 8px 25px rgba(233, 30, 99, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(233, 30, 99, 0.4);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* reCAPTCHA flotante */
+.captcha-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 1000;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  color: #4a5568;
+  font-size: 0.8rem;
+}
+
+.captcha-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.captcha-float::before {
+  content: '🤖';
+  font-size: 1rem;
+}
+
+/* Animaciones */
+.field {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.field:nth-child(1) { animation-delay: 0.1s; }
+.field:nth-child(2) { animation-delay: 0.2s; }
+.field:nth-child(3) { animation-delay: 0.3s; }
+.field:nth-child(4) { animation-delay: 0.4s; }
+.field:nth-child(5) { animation-delay: 0.5s; }
+.field:nth-child(6) { animation-delay: 0.6s; }
+.field:nth-child(7) { animation-delay: 0.7s; }
+.field:nth-child(8) { animation-delay: 0.8s; }
+.field:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-wrap {
+  animation: slideInRight 0.6s ease forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.captcha-float {
+  animation: bounceIn 0.8s ease 1.5s both;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(30px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* SOLO AGREGAR ESTOS ESTILOS SIN TOCAR LOS EXISTENTES */
+
+/* Tooltip de error flotante - NUEVO */
+.field-error {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Arrow del tooltip */
+.field-error::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #ff4757;
+}
+
+/* Mostrar tooltip cuando hay error */
+.field.error .field-error,
+.category-field.error .field-error {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animación de shake para campos con error */
+@keyframes shakeField {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.field.error input,
+.field.error textarea,
+.category-field.error .checks {
+  animation: shakeField 0.3s ease-in-out;
+}
+
+/* Responsive Design - ACTUALIZADO */
+@media (max-width: 1024px) {
+  .split {
+    flex-direction: column;
+  }
+  
+  .left {
+    min-height: 50vh;
+    background-attachment: scroll;
+  }
+  
+  .right {
+    min-height: 50vh;
+    padding: 1rem;
+  }
+  
+  .left h1 {
+    font-size: 2.5rem;
+  }
+  
+  .form-wrap {
+    margin: 0.5rem;
+    padding: 1.5rem 1.2rem;
+  }
+  
+  .checks {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .check {
+    min-height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .checks {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .left {
+    padding: 1.5rem;
+    min-height: 40vh;
+  }
+  
+  .right {
+    padding: 0.8rem;
+  }
+  
+  .form-wrap {
+    padding: 1.2rem 1rem;
+  }
+  
+  .left h1 {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .check {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    min-height: 45px;
+  }
+  
+  .check-text {
+    font-size: 0.85rem;
+  }
+}
+
+.right h2 {
+  text-align: left;
+  margin-left: 0;
+}
